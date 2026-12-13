@@ -52,20 +52,26 @@ function shop(){
   $('#cats').innerHTML = SHOWCATS.map(function(c){return '<button aria-pressed="'+(c.id===curCat)+'" data-c="'+c.id+'">'+c.name+'</button>'}).join('');
   $('#prods').innerHTML = PRODUCTS.filter(function(p){return p.cat===curCat && !p.fixed}).map(function(p){
     var w = p.widths[Math.min(p.widths.length-1, p.widths.indexOf(600) >= 0 ? p.widths.indexOf(600) : 0)];
-    return '<a class="prod" href="#product-'+p.id+'"><div class="pic">'+drawUnit(p,w,'chalk','flat','bar',{dims:false})+'</div><b>'+esc(p.name)+'</b><span class="note">'+p.widths.join(', ')+' mm wide</span><span class="pr">Opens 2027</span></a>'}).join('');
+    return '<a class="prod" href="#product-'+p.id+'"><div class="pic"><img src="img/fp_'+p.id+'-s.jpg" width="640" height="427" alt="'+esc(p.name)+'" loading="lazy"></div><b>'+esc(p.name)+'</b><span class="note">'+p.widths.join(', ')+' mm wide</span><span class="pr">Opens 2027</span></a>'}).join('');
 }
 $('#cats').addEventListener('click', function(e){var b=e.target.closest('[data-c]'); if(!b) return; curCat=b.dataset.c; shop();});
 
 var cfg = null;
+/* each unit's drawing starts in the same finish, front and handle as its photo */
+var LOOK = {b1:['chalk','flat','bar'], b2:['cashmere','shaker','black'], d3:['oak','flat','black'], sk:['chalk','shaker','brass'],
+  cn:['graphite','flat','black'], w1:['walnut','flat','black'], w2:['oak','shaker','black'], tp:['ink','shaker','brass'],
+  r2:['chalk','shaker','brass'], r3:['cashmere','flat','brass'], r4:['oak','fluted','black'], v1:['cashmere','fluted','knob'],
+  v2:['walnut','flat','brass'], lu:['chalk','flat','black'], gb:['graphite','flat','black']};
 function openProduct(id){
   var p = PRODUCTS.find(function(x){return x.id===id && !x.fixed}); if(!p){ location.hash='shop'; return; }
-  if (!cfg || cfg.id !== id) cfg = {id:id, w:p.widths.indexOf(600)>=0?600:p.widths[0], f:'chalk', s:'flat', h:'bar'};
+  if (!cfg || cfg.id !== id) { var L = LOOK[id] || ['chalk','flat','bar']; cfg = {id:id, w:p.widths.indexOf(600)>=0?600:p.widths[0], f:L[0], s:L[1], h:L[2]}; }
   renderCfg();
 }
 function nm(list,id){return (list.find(function(x){return x.id===id})||{}).name||''}
 function renderCfg(){
   var p = PRODUCTS.find(function(x){return x.id===cfg.id});
   $('#cfgName').textContent = p.name;
+  var ph = $('#cfgPhoto'); if (ph.getAttribute('src') !== 'img/fp_'+p.id+'.jpg') { ph.src = 'img/fp_'+p.id+'.jpg'; ph.alt = p.name; }
   $('#cfgPic').innerHTML = drawUnit(p,cfg.w,cfg.f,cfg.s,cfg.h);
   $('#cfgFacts').textContent = cfg.w+' mm wide x '+p.h+' mm high x '+p.d+' mm deep.';
   $('#optW').innerHTML = p.widths.map(function(w){return '<button aria-pressed="'+(w===cfg.w)+'" data-w="'+w+'">'+w+' mm</button>'}).join('');
