@@ -1,0 +1,109 @@
+:root{color-scheme:light dark;
+  --bg:light-dark(#fbfaf8,#15110e);--ink:light-dark(#1d1915,#efe9e1);--soft:light-dark(#5d554c,#b9afa3);
+  --wal:light-dark(#2a201a,#0e0b09);--onwal:#f3ede4;--oak:#c79a68;--oakl:light-dark(#efe4d6,#2a2119);
+  --acc:light-dark(#22756c,#4fb3a6);--line:light-dark(#ddd5ca,#3a322b);--card:light-dark(#ffffff,#1e1915)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.08;margin:0 0 .4em}
+h1{font-size:clamp(36px,5.2vw,58px)}h2{font-size:clamp(30px,3.6vw,44px)}h3{font-size:22px}
+p{margin:0 0 1em;max-width:66ch}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+button,.btn{font:600 16px Manrope,sans-serif;border-radius:999px;padding:12px 22px;min-height:46px;border:1.5px solid currentColor;background:none;color:inherit;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn.fill,button.fill{background:var(--acc);border-color:var(--acc);color:#fff}
+button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+header{position:sticky;top:0;z-index:20;background:var(--wal);color:var(--onwal)}
+header .wrap{display:flex;align-items:center;gap:18px;min-height:70px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:24px "DM Serif Display",serif;letter-spacing:.01em}
+.logo svg{width:34px;height:34px}
+nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto;align-items:center}
+nav a{text-decoration:none;padding:8px 12px;border-radius:8px;font-weight:600;font-size:15px}
+nav a[aria-current=page]{background:rgba(255,255,255,.12)}
+nav .q{background:var(--acc);color:#fff;border-radius:999px;padding:9px 16px}
+.cartbtn{position:relative}
+.cartbtn b{background:var(--oak);color:#1d1915;border-radius:999px;padding:0 7px;font-size:13px;margin-left:4px}
+.soon{background:var(--oakl);border-radius:10px;padding:12px 16px;margin:6px 0 18px;font-weight:600}
+.soon a{margin-left:8px}
+section{padding:72px 0}
+.hero{background:var(--wal);color:var(--onwal);padding:40px 0 0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px;align-items:end}
+.hero p{color:#d8cfc3;font-size:18px}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0 30px}
+.hero .btn{color:var(--onwal)}
+.hero .art{align-self:end}
+.hero .art svg{display:block;width:100%;height:auto}
+.swatches{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 26px}
+.sw{width:44px;height:44px;border-radius:50%;border:2px solid rgba(255,255,255,.35);padding:0;min-height:0}
+.sw[aria-pressed=true]{outline:3px solid var(--oak);outline-offset:3px}
+.swl{font-size:14px;color:#cbbfb1}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column}
+.tile .pic{background:var(--oakl);border-radius:12px;margin:-6px -6px 16px;aspect-ratio:4/3;display:grid;place-items:center;overflow:hidden}
+.tile .pic svg{width:86%;height:86%}
+.tile .go{margin-top:auto;font-weight:700;color:var(--acc);text-decoration:none}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:26px}
+.step{border-top:4px solid var(--line);padding:16px 18px 0 0}
+.step.on{border-color:var(--acc)}
+.step b{display:block;font:22px "DM Serif Display",serif;margin-bottom:6px}
+.band{background:var(--oakl)}
+.std{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 28px;margin-top:20px}
+.std div{border-left:3px solid var(--oak);padding-left:14px}
+.std b{display:block}
+.note{font-size:13.5px;color:var(--soft)}
+.cta{background:var(--wal);color:var(--onwal)}
+.cta .wrap{display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.cta .btn{color:var(--onwal)}
+footer{background:var(--wal);color:#bfb4a7;padding:40px 0;font-size:14.5px;border-top:1px solid rgba(255,255,255,.08)}
+footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:24px}
+footer b{color:var(--onwal);display:block;margin-bottom:6px}
+footer a{display:block;text-decoration:none;padding:2px 0}
+.legal{margin-top:24px;padding-top:16px;border-top:1px solid rgba(255,255,255,.1);font-size:13px}
+.blank{border-bottom:1px dashed currentColor;padding:0 30px}
+/* shop */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 26px}
+.tabs button{border-color:var(--line);font-size:15px}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.prod{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;cursor:pointer;text-align:left;font:inherit;color:inherit;display:flex;flex-direction:column;gap:4px;border-radius:16px}
+.prod:hover{border-color:var(--acc)}
+.prod .pic{aspect-ratio:1;background:var(--oakl);border-radius:10px;display:grid;place-items:center;margin-bottom:8px}
+.prod .pic svg{width:88%;height:88%}
+.prod .pr{font-weight:700}
+.cfg{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:34px;align-items:start}
+.cfg .big{background:var(--oakl);border-radius:20px;display:grid;place-items:center;aspect-ratio:1;position:sticky;top:90px}
+.cfg .big svg{width:90%;height:90%}
+.opt{margin:18px 0}
+.opt>span{display:block;font-weight:700;margin-bottom:8px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{border-color:var(--line);padding:9px 16px;font-size:15px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips .sw{border-color:var(--line)}
+.price{font:40px "DM Serif Display",serif;margin:10px 0 4px}
+.facts{font-size:14.5px;color:var(--soft)}
+.qty{display:flex;align-items:center;gap:10px}
+.qty input{width:70px}
+input,select,textarea{font:16px Manrope,sans-serif;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);width:100%}
+label{display:block;font-weight:600;margin:12px 0 4px;font-size:15px}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}
+.form .full{grid-column:1/-1}
+.cart table{width:100%;border-collapse:collapse}
+.cart td,.cart th{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:middle}
+.cart td.n,.cart th.n{text-align:right}
+.cart .mini{width:64px;height:64px;background:var(--oakl);border-radius:8px;display:grid;place-items:center}
+.cart .mini svg{width:90%;height:90%}
+.sum{max-width:420px;margin-left:auto;margin-top:20px}
+.sum div{display:flex;justify-content:space-between;padding:6px 0}
+.sum .t{font:28px "DM Serif Display",serif;border-top:2px solid var(--ink);margin-top:6px;padding-top:10px}
+.sector{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;margin-top:20px}
+.sector div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.sector svg{width:100%;height:110px;margin-bottom:8px}
+.done{background:var(--oakl);border-radius:16px;padding:22px;margin-top:18px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;font-weight:600;z-index:50;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+.wa{position:fixed;right:18px;bottom:18px;z-index:40;background:#1f8f5f;color:#fff;border:0;border-radius:999px;padding:12px 18px;font-weight:700;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+[hidden]{display:none!important}
+@media(max-width:900px){.hero .wrap,.cfg{grid-template-columns:1fr}.three,.std{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr;gap:18px}footer .cols{grid-template-columns:1fr 1fr}.cfg .big{position:static}}
+@media(max-width:600px){.three,.std,.form{grid-template-columns:1fr}section{padding:52px 0}nav a{padding:7px 8px;font-size:14px}.cart .mini{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
