@@ -17,7 +17,9 @@ button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible
 header{position:sticky;top:0;z-index:20;background:var(--wal);color:var(--onwal)}
 header .wrap{display:flex;align-items:center;gap:18px;min-height:70px;flex-wrap:wrap}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:24px "DM Serif Display",serif;letter-spacing:.01em}
-.logo svg{width:34px;height:34px}
+.logo img{display:block;height:30px;width:auto}
+.flogo{display:block;height:33px;width:auto;margin-bottom:10px}
+@media(max-width:600px){.logo img{height:24px}}
 nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto;align-items:center}
 nav a{text-decoration:none;padding:8px 12px;border-radius:8px;font-weight:600;font-size:15px}
 nav a[aria-current=page]{background:rgba(255,255,255,.12)}

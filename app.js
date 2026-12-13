@@ -7,14 +7,13 @@ var BRAND = {
   quotes: 'quotes@hingehout.co.za',
   phone: '',            /* fill in when fanna gives the number, e.g. '082 000 0000' */
   whatsapp: '',         /* international form without +, e.g. '27820000000' */
-  mark: function(c){ return '<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="5" width="30" height="30" rx="3" fill="none" stroke="'+c+'" stroke-width="2.5"/><line x1="20" y1="5" x2="20" y2="35" stroke="'+c+'" stroke-width="2.5"/><line x1="15" y1="16" x2="15" y2="24" stroke="#c79a68" stroke-width="3" stroke-linecap="round"/><line x1="25" y1="16" x2="25" y2="24" stroke="#c79a68" stroke-width="3" stroke-linecap="round"/></svg>'; }
 };
 
 function $(s){return document.querySelector(s)}
 function esc(t){return String(t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 
 /* brand bits */
-$('#logo').innerHTML = BRAND.mark('#f3ede4') + '<span>' + esc(BRAND.name) + '</span>';
+$('#logo').innerHTML = '<img src="img/logo-wordmark.svg" alt="' + esc(BRAND.name) + '" width="174" height="30">';
 document.querySelectorAll('.bn').forEach(function(e){e.textContent = BRAND.name});
 $('#ftag').textContent = BRAND.tagline;
 document.querySelectorAll('a.ml').forEach(function(a){ a.textContent = BRAND.email; a.href = 'mailto:' + BRAND.email; });
