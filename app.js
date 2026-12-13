@@ -26,14 +26,14 @@ function P(id){return PRODUCTS.find(function(p){return p.id===id})}
 function pic(n,alt){return '<div class="pic"><img src="img/'+n+'-s.jpg" width="640" height="427" alt="'+esc(alt)+'" loading="lazy"></div>'}
 
 $('#ways').innerHTML = [
-  ['Made to measure', 'Kitchens, wardrobes and bathrooms designed for your room and fitted for you.', '#quote', 'Ask for a quote', '02_wardrobe', 'White shaker built-in wardrobes with brass handles'],
+  ['Made to measure', 'Kitchens, wardrobes and bathrooms designed for your room and fitted for you.', '#quote', 'Ask for a quote', '02_wardrobe', 'White shaker built-in wardrobes with brass handles, one pair open'],
   ['Flat-pack range', 'Ready-designed units in six finishes, made to order and delivered flat. Online ordering opens in 2027.', '#shop', 'See the range', '07_flatpack', 'Flat-pack cupboard parts with fittings'],
   ['Shopfitting and trade', 'Counters, display walls and office fit-outs. Cut and edge and fittings for other makers from 2027.', '#shopfitting', 'See shopfitting', '04_shop', 'Shop counter and lit wall shelving']
 ].map(function(w){return '<div class="tile">'+pic(w[4],w[5])+'<h3>'+w[0]+'</h3><p>'+w[1]+'</p><a class="go" href="'+w[2]+'">'+w[3]+' &rarr;</a></div>'}).join('');
 
 $('#work').innerHTML = [
   ['Oak kitchen with walnut pantry', '01_kitchen', 'Natural oak shaker kitchen with a tall walnut pantry'],
-  ['Built-in wardrobe wall', '02_wardrobe', 'White shaker wardrobe wall, one door open'],
+  ['Built-in wardrobe wall', '02_wardrobe', 'White shaker wardrobe wall, one pair of doors open'],
   ['Floating fluted vanity', '03_bathroom', 'Floating vanity with fluted drawer fronts and brass knobs'],
   ['Shop counter and display wall', '04_shop', 'Ink-blue counter with oak top and lit shelving'],
   ['Office reception', '05_office', 'Curved graphite reception desk with oak top and slatted wall'],
