@@ -20,57 +20,25 @@ $('#ftag').textContent = BRAND.tagline;
 document.querySelectorAll('a.ml').forEach(function(a){ a.textContent = BRAND.email; a.href = 'mailto:' + BRAND.email; });
 if (BRAND.phone) { $('#ftag').insertAdjacentHTML('afterend', '<br>Phone: <a href="tel:'+esc(BRAND.phone.replace(/\s/g,''))+'">'+esc(BRAND.phone)+'</a>'); }
 if (BRAND.whatsapp) { document.body.insertAdjacentHTML('beforeend', '<a class="wa" href="https://wa.me/'+esc(BRAND.whatsapp)+'" target="_blank" rel="noopener">WhatsApp us</a>'); }
-$('#legal').innerHTML = esc(BRAND.name) + ' &middot; Kitchens, cupboards and shopfitting, South Africa &middot; &copy; ' + new Date().getFullYear();
+$('#legal').innerHTML = esc(BRAND.name) + ' &middot; Kitchens, cupboards and shopfitting, South Africa &middot; Pictures on this website are design ideas, not photos of finished client jobs &middot; &copy; ' + new Date().getFullYear();
 
-/* hero kitchen made of real catalogue units */
-var heroFin = 'oak';
 function P(id){return PRODUCTS.find(function(p){return p.id===id})}
-function kitchen(fin){
-  var F = 2480, parts = [], x = 150;
-  function put(p, w, f, kind){
-    var svg = drawUnit(p, w, f, 'shaker', 'black', {dims:false, context:false});
-    var top = (kind==='base') ? 32 : 0, legs = kind==='base' ? 120 : (kind==='tall' ? 120 : 0);
-    var vh = p.h + legs + top + 140, vw = w + 140;
-    var lift = kind==='wall' ? 1450 : 0;
-    var y = F - lift - (70 + top + p.h + legs);
-    parts.push(svg.replace('<svg ', '<svg x="'+(x-70)+'" y="'+y+'" width="'+vw+'" height="'+vh+'" '));
-  }
-  var accent = fin==='oak' ? 'walnut' : (fin==='walnut' ? 'oak' : fin);
-  var base = [['d3',600],['sk',900],['b1',600]], wall = [['w1',600],['w2',900],['w1',600]];
-  var x0 = x;
-  base.forEach(function(b){ put(P(b[0]), b[1], fin, 'base'); x += b[1]; });
-  put(P('tp'), 600, accent, 'tall');
-  x = x0; wall.forEach(function(b){ put(P(b[0]), b[1], fin, 'wall'); x += b[1]; });
-  var s = '<svg viewBox="0 0 3000 2560" role="img" aria-label="Kitchen drawn in the chosen finish">';
-  s += '<rect x="0" y="0" width="3000" height="2560" fill="#3a2f27"/>';
-  s += '<rect x="150" y="'+(F-872-560)+'" width="2100" height="560" fill="#e9e1d4"/>';
-  for (var gy = F-872-560+70; gy < F-872; gy += 70) s += '<line x1="150" x2="2250" y1="'+gy+'" y2="'+gy+'" stroke="#cfc4b3" stroke-width="3"/>';
-  s += '<rect x="0" y="'+F+'" width="3000" height="80" fill="#2a201a"/>';
-  s += parts.join('');
-  var wt = F - 872 - 2;
-  s += '<path d="M330 '+wt+' h120 l-14 -110 h-92z" fill="#b9a58c"/>';
-  [[-40,-260],[0,-330],[40,-270],[-70,-200],[70,-210]].forEach(function(l){ s += '<path d="M390 '+(wt-110)+' q'+(l[0]/2)+' '+(l[1]/2)+' '+l[0]+' '+l[1]+'" stroke="#4f7a45" stroke-width="16" fill="none" stroke-linecap="round"/>'; });
-  s += '<ellipse cx="1760" cy="'+(wt-40)+'" rx="120" ry="40" fill="#e9e1d4" stroke="#2b2a28" stroke-width="3"/>';
-  s += '</svg>';
-  return s;
-}
-function hero(){
-  $('#heroArt').innerHTML = kitchen(heroFin);
-  $('#heroSw').innerHTML = FINISHES.map(function(f){return '<button class="sw" title="'+esc(f.name)+'" aria-label="'+esc(f.name)+'" aria-pressed="'+(f.id===heroFin)+'" data-f="'+f.id+'" style="background:'+f.fill+'"></button>'}).join('');
-}
-$('#heroSw').addEventListener('click', function(e){var b=e.target.closest('[data-f]'); if(!b) return; heroFin=b.dataset.f; hero();});
+function pic(n,alt){return '<div class="pic"><img src="img/'+n+'-s.jpg" width="640" height="427" alt="'+esc(alt)+'" loading="lazy"></div>'}
 
 $('#ways').innerHTML = [
-  ['Made to measure', 'Kitchens, wardrobes and bathrooms designed for your room and fitted for you.', '#quote', 'Ask for a quote', ['b2',800,'cashmere','shaker','brass']],
-  ['Flat-pack range', 'Ready-designed units in six finishes, made to order and delivered flat. Online ordering opens in 2027.', '#shop', 'See the range', ['d3',600,'oak','flat','black']],
-  ['Shopfitting and trade', 'Counters, display walls and office fit-outs. Cut and edge and fittings for other makers from 2027.', '#shopfitting', 'See shopfitting', ['r2',1000,'graphite','fluted','brass']]
-].map(function(w){var p=P(w[4][0]);return '<div class="tile"><div class="pic">'+drawUnit(p,w[4][1],w[4][2],w[4][3],w[4][4],{dims:false})+'</div><h3>'+w[0]+'</h3><p>'+w[1]+'</p><a class="go" href="'+w[2]+'">'+w[3]+' &rarr;</a></div>'}).join('');
+  ['Made to measure', 'Kitchens, wardrobes and bathrooms designed for your room and fitted for you.', '#quote', 'Ask for a quote', '02_wardrobe', 'White shaker built-in wardrobes with brass handles'],
+  ['Flat-pack range', 'Ready-designed units in six finishes, made to order and delivered flat. Online ordering opens in 2027.', '#shop', 'See the range', '07_flatpack', 'Flat-pack cupboard parts with fittings'],
+  ['Shopfitting and trade', 'Counters, display walls and office fit-outs. Cut and edge and fittings for other makers from 2027.', '#shopfitting', 'See shopfitting', '04_shop', 'Shop counter and lit wall shelving']
+].map(function(w){return '<div class="tile">'+pic(w[4],w[5])+'<h3>'+w[0]+'</h3><p>'+w[1]+'</p><a class="go" href="'+w[2]+'">'+w[3]+' &rarr;</a></div>'}).join('');
 
 $('#work').innerHTML = [
-  ['Kitchen with tall pantry', 'Kitchen', ['tp',600,'walnut','flat','bar']],
-  ['Wardrobe wall', 'Wardrobes', ['r4',2000,'chalk','shaker','brass']],
-  ['Shop counter', 'Shopfitting', ['gb',1800,'ink','flat','bar']]
-].map(function(w){var p=P(w[2][0]);return '<div class="tile"><div class="pic">'+drawUnit(p,w[2][1],w[2][2],w[2][3],w[2][4],{dims:false})+'</div><h3>'+w[0]+'</h3><p class="note">'+w[1]+'</p></div>'}).join('');
+  ['Oak kitchen with walnut pantry', '01_kitchen', 'Natural oak shaker kitchen with a tall walnut pantry'],
+  ['Built-in wardrobe wall', '02_wardrobe', 'White shaker wardrobe wall, one door open'],
+  ['Floating fluted vanity', '03_bathroom', 'Floating vanity with fluted drawer fronts and brass knobs'],
+  ['Shop counter and display wall', '04_shop', 'Ink-blue counter with oak top and lit shelving'],
+  ['Office reception', '05_office', 'Curved graphite reception desk with oak top and slatted wall'],
+  ['Laundry cupboards', '06_laundry', 'White laundry cupboards with space for a washing machine']
+].map(function(w){return '<div class="tile">'+pic(w[1],w[2])+'<h3>'+w[0]+'</h3><p class="note">Design idea</p></div>'}).join('');
 
 /* sectors */
 var SECT = [['Retail stores','Wall bays, gondolas, cash counters and fitting rooms.'],['Pharmacies','Dispensaries, front-shop shelving and consult rooms.'],['Offices','Reception desks, kitchenettes, storage walls and boardrooms.'],['Restaurants and cafés','Service counters, back bars and banquette seating.'],['Salons and clinics','Stations, reception and product display.'],['Show houses and developers','Repeat kitchens and wardrobes to one price per unit.']];
@@ -147,5 +115,5 @@ function route(){
   window.scrollTo(0,0);
 }
 window.addEventListener('hashchange', route);
-hero(); route();
+route();
 }
