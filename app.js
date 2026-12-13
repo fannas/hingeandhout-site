@@ -42,9 +42,9 @@ $('#work').innerHTML = [
 
 /* sectors */
 var SECT = [['Retail stores','Wall bays, gondolas, cash counters and fitting rooms.'],['Pharmacies','Dispensaries, front-shop shelving and consult rooms.'],['Offices','Reception desks, kitchenettes, storage walls and boardrooms.'],['Restaurants and cafés','Service counters, back bars and banquette seating.'],['Salons and clinics','Stations, reception and product display.'],['Show houses and developers','Repeat kitchens and wardrobes to one price per unit.']];
+var SPH = [['11_retail','Clothing store with oak wall bays, display table and cash counter'],['12_pharmacy','Pharmacy with dispensary drawers, fluted counter and oak shelving'],['13_office','Office kitchenette in graphite cupboards with an oak coffee niche'],['14_restaurant','Cafe with slatted oak counter, walnut back bar and blue banquette'],['15_salon','Salon with fluted styling stations, round mirrors and oak reception'],['16_showhouse','New show house kitchen in white shaker with an oak island']];
 $('#sectors').innerHTML = SECT.map(function(s,i){
-  var p = PRODUCTS[[2,7,10,1,12,9][i]];
-  return '<div>'+drawUnit(p,p.widths[p.widths.length-1],FINISHES[i%6].id,'flat','bar',{dims:false})+'<b>'+s[0]+'</b><p class="note" style="margin:0">'+s[1]+'</p></div>'}).join('');
+  return '<div class="tile">'+pic(SPH[i][0],SPH[i][1])+'<h3>'+s[0]+'</h3><p class="note" style="margin:0">'+s[1]+'</p></div>'}).join('');
 
 /* flat-pack range: preview only, no prices and no cart until the shop opens */
 var SHOWCATS = CATS.filter(function(c){return c.id!=='samples'});
