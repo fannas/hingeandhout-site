@@ -5,8 +5,8 @@ var BRAND = {
   tagline: 'Beautifully made. Made to fit.',
   email: 'hello@hingehout.co.za',
   quotes: 'quotes@hingehout.co.za',
-  phone: '',            /* fill in when fanna gives the number, e.g. '082 000 0000' */
-  whatsapp: '',         /* international form without +, e.g. '27820000000' */
+  phone: '072 269 5475',      /* fanna 14 Dec 2026 */
+  whatsapp: '27722695475',     /* same number, international form without + */
 };
 
 function $(s){return document.querySelector(s)}
@@ -17,8 +17,15 @@ $('#logo').innerHTML = '<img src="img/logo-wordmark.svg" alt="' + esc(BRAND.name
 document.querySelectorAll('.bn').forEach(function(e){e.textContent = BRAND.name});
 $('#ftag').textContent = BRAND.tagline;
 document.querySelectorAll('a.ml').forEach(function(a){ a.textContent = BRAND.email; a.href = 'mailto:' + BRAND.email; });
-if (BRAND.phone) { $('#ftag').insertAdjacentHTML('afterend', '<br>Phone: <a href="tel:'+esc(BRAND.phone.replace(/\s/g,''))+'">'+esc(BRAND.phone)+'</a>'); }
+if (BRAND.phone) { $('#ftag').insertAdjacentHTML('afterend', '<br><span style="white-space:nowrap">Phone: <a href="tel:'+esc(BRAND.phone.replace(/\s/g,''))+'">'+esc(BRAND.phone)+'</a></span>'); }
 if (BRAND.whatsapp) { document.body.insertAdjacentHTML('beforeend', '<a class="wa" href="https://wa.me/'+esc(BRAND.whatsapp)+'" target="_blank" rel="noopener">WhatsApp us</a>'); }
+/* Call / WhatsApp links in the 'Planning a kitchen' band and on the quote page */
+document.querySelectorAll('.talk').forEach(function(e){
+  var h = '';
+  if (BRAND.phone) h += 'Or call <a href="tel:'+esc(BRAND.phone.replace(/\s/g,''))+'">'+esc(BRAND.phone)+'</a>';
+  if (BRAND.whatsapp) h += (h ? ' or ' : 'Or ') + '<a href="https://wa.me/'+esc(BRAND.whatsapp)+'" target="_blank" rel="noopener">send a WhatsApp</a>';
+  if (h) { e.innerHTML = h + '.'; e.hidden = false; }
+});
 $('#legal').innerHTML = esc(BRAND.name) + ' &middot; Kitchens, cupboards and shopfitting, South Africa &middot; Pictures on this website are design ideas, not photos of finished client jobs &middot; &copy; ' + new Date().getFullYear();
 
 function P(id){return PRODUCTS.find(function(p){return p.id===id})}
