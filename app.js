@@ -13,7 +13,7 @@ function $(s){return document.querySelector(s)}
 function esc(t){return String(t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 
 /* brand bits */
-$('#logo').innerHTML = '<img src="img/logo-wordmark.svg" alt="' + esc(BRAND.name) + '" width="298" height="56">';
+$('#logo').innerHTML = '<img src="img/logo-wordmark.svg" alt="' + esc(BRAND.name) + '" width="295" height="70">';
 document.querySelectorAll('.bn').forEach(function(e){e.textContent = BRAND.name});
 $('#ftag').textContent = BRAND.tagline;
 document.querySelectorAll('a.ml').forEach(function(a){ a.textContent = BRAND.email; a.href = 'mailto:' + BRAND.email; });
