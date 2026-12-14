@@ -9,7 +9,12 @@ var FINISHES = [
   {id:'ink',      name:'Deep ink',      fill:'#223040', edge:'#151e29', grain:false, add:0.10}
 ];
 var STYLES = [
-  {id:'flat',    name:'Flat (slab)', add:0},
+  {id:'flat',    name:'Flat (slab)', add:0}
+  /* Standard range = flat fronts only (fanna 14 Dec 2026). Shaker and fluted are Exclusive;
+     their drawing code below is kept: {id:'shaker', add:0.18}, {id:'fluted', add:0.24} */
+];
+/* Select range (fanna 14 Dec 2026): the same cupboards with shaker or fluted fronts */
+var SELECT_STYLES = [
   {id:'shaker',  name:'Shaker',      add:0.18},
   {id:'fluted',  name:'Fluted',      add:0.24}
 ];
@@ -53,7 +58,7 @@ function unitPrice(p, w, fin, sty, han) {
   var steps = Math.max(0, (w - p.widths[0]) / 100);
   var base = p.price + steps * p.per100;
   var f = FINISHES.find(function(x){return x.id===fin}) || FINISHES[0];
-  var s = STYLES.find(function(x){return x.id===sty}) || STYLES[0];
+  var s = STYLES.concat(SELECT_STYLES).find(function(x){return x.id===sty}) || STYLES[0];
   var h = HANDLES.find(function(x){return x.id===han}) || HANDLES[0];
   var fronts = p.drawers || p.doors || 1;
   var v = base * (1 + f.add + s.add * 0.6) + h.add * fronts;
