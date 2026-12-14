@@ -28,6 +28,24 @@ nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto;align-items:center}
 nav a{text-decoration:none;padding:8px 12px;border-radius:8px;font-weight:600;font-size:15px}
 nav a[aria-current=page]{background:rgba(255,255,255,.12)}
 nav .q{background:var(--btn);color:#fff;border-radius:999px;padding:9px 16px}
+/* phones: the menu as clear tap buttons, header scrolls away, Free quote + WhatsApp in a bar at the bottom (fanna 14 Dec 2026) */
+.dock .dq{display:none}
+@media(max-width:600px){
+  header{position:static}
+  header .wrap{padding-bottom:14px}
+  nav{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;margin:0}
+  nav a{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:12px 14px;font-size:15px;line-height:1.25;
+    border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.07);border-radius:12px}
+  nav a::after{content:"\203A";color:var(--oak);font-size:22px;line-height:1;font-weight:400}
+  nav a[aria-current=page]{border-color:var(--oak);background:rgba(217,164,65,.16)}
+  nav .q{display:none}
+  body{padding-bottom:76px}
+  .dock{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+    background:var(--wal);box-shadow:0 -4px 16px rgba(0,0,0,.25)}
+  .dock a{flex:1;text-align:center;text-decoration:none;font-weight:700;border-radius:999px;padding:13px 10px;color:#fff}
+  .dock .dq{display:block;background:var(--btn)}
+  .dock .wa{position:static;box-shadow:none;padding:13px 10px}
+}
 .cartbtn{position:relative}
 .cartbtn b{background:var(--oak);color:#1d1915;border-radius:999px;padding:0 7px;font-size:13px;margin-left:4px}
 .soon{background:var(--oakl);border-radius:10px;padding:12px 16px;margin:6px 0 18px;font-weight:600}

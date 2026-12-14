@@ -29,7 +29,8 @@ document.querySelectorAll('.bn').forEach(function(e){e.textContent = BRAND.name}
 $('#ftag').textContent = BRAND.tagline;
 document.querySelectorAll('a.ml').forEach(function(a){ a.textContent = BRAND.email; a.href = 'mailto:' + BRAND.email; });
 if (BRAND.phone) { $('#ftag').insertAdjacentHTML('afterend', '<br><span style="white-space:nowrap">Phone: <a href="tel:'+esc(BRAND.phone.replace(/\s/g,''))+'">'+esc(BRAND.phone)+'</a></span>'); }
-if (BRAND.whatsapp) { document.body.insertAdjacentHTML('beforeend', '<a class="wa" href="https://wa.me/'+esc(BRAND.whatsapp)+'" target="_blank" rel="noopener">WhatsApp us</a>'); }
+/* bottom buttons: on phones a bar with Free quote + WhatsApp (fanna 14 Dec 2026); on computers only the round WhatsApp button */
+document.body.insertAdjacentHTML('beforeend', '<div class="dock"><a class="dq" href="#quote">Free quote</a>' + (BRAND.whatsapp ? '<a class="wa" href="https://wa.me/'+esc(BRAND.whatsapp)+'" target="_blank" rel="noopener">WhatsApp us</a>' : '') + '</div>');
 /* Call / WhatsApp links in the 'Planning a kitchen' band and on the quote page */
 document.querySelectorAll('.talk').forEach(function(e){
   var h = '';
